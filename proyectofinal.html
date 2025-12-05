@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cine VIP </title>
+    <link rel="stylesheet" href="static/styles/style.css">
+
+</head>
+<body>
+
+    <section class="contenedor">   
+        <h1>
+            <img id="logocinepolis" src="static/download.png" alt="">
+        </h1>
+
+        <!-- ESTO HACE EL PANEL IZQUIERDO  -->
+        <div class="c3" id="panel">
+
+
+            <h2>Peliculas</h2>
+            <!-- ESTO ES TODO UN PANEL CON LOS DATOS DE LA PELI  -->
+            <div class="pelicula" id="pelicula00" type="button" onclick="seleccionarPelicula(0)">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fes.web.img3.acsta.net%2Fpictures%2F24%2F03%2F01%2F09%2F42%2F3550042.jpg&f=1&nofb=1&ipt=0bda9434e9335a021b6fc3df40e850008b91200d2f350b8780d2109e0e4a6320" alt="">
+                <div>
+                    <div class="detallesPelicula">
+                        <span class="clasificacion">A</span>
+                        <span class="duracion">117 min</span>
+                    </div>
+                    <strong style="font-size: 20px;">Ultraman: El ascenso</strong>
+                    <span style="color:grey; font-size: 15px;">02:00PM | $50</span>
+                </div>
+            </div>
+
+            <!-- PANEL CON DATOS DE PELI  -->
+            <div class="pelicula" id="pelicula01" type="button" onclick="seleccionarPelicula(1)">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FM%2FMV5BZDEyN2NhMjgtMjdhNi00MmNlLWE5YTgtZGE4MzNjMTRlMGEwXkEyXkFqcGdeQXVyNDUyOTg3Njg%40._V1_FMjpg_UX1000_.jpg&f=1&nofb=1&ipt=5258eb408ecaa0d9250a9c775bdfa71b9e84e3e509bc401f5e35b4484967897c" alt="">
+                <div>
+                    <div class="detallesPelicula">
+                        <span class="clasificacionB">B</span>
+                        <span class="duracion">121 min</span>
+                    </div>
+                    <strong style="font-size: 20px;">Spiderman</strong>
+                    <span style="color:grey; font-size: 15px;">03:00PM | $50</span>
+                </div>
+            </div>
+
+            <!-- PANEL CON DATOS DE PELI  -->
+            <div class="pelicula" id="pelicula02" type="button" onclick="seleccionarPelicula(2)">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.themoviedb.org%2Ft%2Fp%2Foriginal%2FvINyeE9NfKcP9wEtHV6bFbH7Jl8.jpg&f=1&nofb=1&ipt=7e9132d9deab190939804995b1dd2da5a16b728a11b6e55fe239940a8cd7b9d3"        alt="Button Image2">
+                <div>
+                    <div class="detallesPelicula">
+                        <span class="clasificacion">A</span>
+                        <span class="duracion">110 min</span>
+                    </div>
+                    <strong style="font-size: 20px;">K-ON! The movie</strong>
+                    <span style="color:grey; font-size: 15px;">03:30PM | $50</span>
+                </div>
+            </div>
+            <!-- LOS BOTONES, INPUTS QUE TIENEN QUE VER CON EL CLIENTE Y GUARDAR  -->
+                        <h2>Informacion del cliente</h2>
+            <div class="info">
+                <label>Nombre del cliente</label>
+                <input type="text" id="nombreCliente" placeholder="Ingrese su nombre...">
+            </div>
+            <div class="info">
+                <label>Asiento</label>
+                <input type="number" id="asientoCliente" placeholder="Ingrese su asiento" readonly>
+            </div>
+
+            <div class="guardar">
+                <button id="botonGuardar">
+                    Guardar
+                </button>
+            </div>
+
+        </div>
+        <!-- AHI DICE. (PANEL DERECHO...)  -->
+        <div class="c3" id="panelDerecho">
+
+            <h2>Estas viendo </h2>
+            
+        </div>
+        
+
+    </section>
+
+<script>
+// PELICULA ACTUAL CON VALOR NULO.
+let peliculaActual = null;
+//CREA UNA CONSTANTE CON LA INFORMACIONDE LAS PELICULAS, EL CUAL SE MANEJA POR IDs. TAMBIEN CREA UN ARRAY CON LOS 16 ASIENTOS Y LOS LLENA COMO "DISPONIBLE"
+const peliculas = [
+  {
+    id: 0,
+    titulo: "Ultraman: El ascenso",
+    horario: "02:00 PM",
+    precio: 50,
+    imagen: "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fassets-prd.ignimgs.com%2F2024%2F03%2F01%2Fultramanrising-thumb-1709327218200.jpg%3Fwidth%3D1280&f=1&nofb=1&ipt=b7f41c7f0b47c3e0164e9f4a1d4e2d4d0883bddb2479bb33b8d0df26eba6d831",
+    descripcion: "Un jugador de béisbol japonés regresa a casa y hereda el rol de Ultraman. Mientras enfrenta un ataque kaiju, descubre a una bebé kaiju que debe criar y proteger, combinando acción heroica con una historia muy emocional sobre la familia y la responsabilidad.",
+    asientos: new Array(16).fill("disponible")
+  },
+  {
+    id: 1,
+    titulo: "Spiderman",
+    horario: "03:00 PM",
+    precio: 50,
+    imagen: "https://images.mubicdn.net/images/film/3420/cache-10120-1745489577/image-w1280.jpg?size=800x",
+    descripcion: "Peter Parker, un estudiante tímido, obtiene poderes después de ser mordido por una araña genética. Al descubrir que “un gran poder conlleva una gran responsabilidad”, debe enfrentar al Duende Verde mientras aprende a ser héroe y a lidiar con su vida personal.",
+    asientos: new Array(16).fill("disponible")
+  },
+  {
+    id: 2,
+    titulo: "K-ON! The movie",
+    horario: "03:30 PM",
+    precio: 50,
+    imagen: "https://occ-0-8407-2219.1.nflxso.net/dnm/api/v6/E8vDc_W8CLv7-yMQu8KMEC7Rrr8/AAAABbWnN2MsdyfxVTQsvwJoGIwqtWnofm5Ljak3PEfwMPH7h2-NzT647oFdLWGTDh0ZD_mYPrYcshu6YYTDfntBVmadLTeYszCeUNnY.jpg?r=756",
+    descripcion: "Las chicas del club de música ligera viajan a Londres como despedida antes de graduarse. Allí viven aventuras, tocan música juntas y fortalecen su amistad, celebrando el final de su etapa escolar con un tono dulce, divertido y muy emocional.",
+    asientos: new Array(16).fill("disponible")
+  }
+];
+
+//FUNCION PARA SELECCIONAR PELICULA VALGAME LA REDUNDANCIA
+function seleccionarPelicula(id) {
+//BUSCA EN TODAS LAS CLASES QUE TENGAN EL NOMBRE PELICULA Y POR CADA UNA LES REMUEVE LA CLASE SELECCIONADA.
+  document.querySelectorAll(".pelicula").forEach(p => {
+    p.classList.remove("seleccionada");
+  });
+
+//CREA UNA CONSTANTE QUE BUSCA EL ELEMENTO BASADO EN SU ID Y LE AÑADE LA CLASSE SELECCIONADA
+  const elemento = document.getElementById("pelicula0" + id);
+  elemento.classList.add("seleccionada");
+
+//HACE QUE LA PELICULA ACTUAL SEA IGUAL A LA PELICULA SELECCIONADA POR EL ID
+  peliculaActual = peliculas[id];
+
+//RENDERIZA EL PANEL DERECHO WE
+  renderPanelDerecho();
+}
+//FUNCION QUE RENDERIZA EL PANEL DERECHO BUSCANDO EL ELEMENTO POR SU ID, LLAMADO PANEL DERECHO 
+function renderPanelDerecho() {
+  const panel = document.getElementById("panelDerecho"); //CONSTANTE LLAMADA PANEL QUE BUSCA EL ELEMENTO LLAMADO PANELDERECHO
+
+  // SIRVE PARA LIMPIAR EL PANEL DERECHO. OSEA QUITO LO QUE HAY PUE
+  panel.innerHTML = "";
+// MIRA SI NO EXISTE NINGUNA PELICULA ACTUAL Y SI NO HAY PUES DICE Q SELECIONES UNA 
+  if (!peliculaActual) {
+    panel.innerHTML = "<h2>Selecciona una película</h2>";
+    return;
+  }
+
+  // CREA LA CONSTANTE TITULO, EN LA CUAL CREA UN ELEMENTO H2 EN EL DOCUMENTO, QUE ASIGNA UN TEXTO CON TEXTCONTENT
+  // MÁS LA PELICULAACTUAL Y EL TITULO DE ESTA CON .TITULO Y LO AGREGA AL PANEL CON APPENCHILD
+  const titulo = document.createElement("h2");
+  titulo.textContent = "Estás viendo: " + peliculaActual.titulo;
+  panel.appendChild(titulo);
+
+  // CREA LA CONSTANTE IMAGEN, EN LA CUAL CREA UN ELEMENTO LLAMADO img. LE ASIGNA EL SOURCE (osea la imagen en si) 
+  // EL ALT ES EL TITULO DE LA PELICULA. Y LE AÑADE LA CLASE CSS POSTER-SELECCIONADO Y LO AGREGA AL PANEL.
+  const img = document.createElement("img");
+  img.src = peliculaActual.imagen;
+  img.alt = peliculaActual.titulo;
+  img.classList.add("poster-seleccionado");
+  panel.appendChild(img);
+  // CREA LA CONSTANTE DESCRIPCION Y LE CREA UN ELEMENTO h3. LE CREA UN TEXTO VACIO Y LE AÑADE LA DESCRIPCION DE LA CLASE DE LA CLASE DE LA PELICULA ACTUAL.
+  //  Y LO AGREGA AL PANEL.
+  const descripcion = document.createElement("h3");
+  descripcion.textContent = "" + peliculaActual.descripcion;
+  panel.appendChild(descripcion)
+  // CONSTANTE LLAMADA INFO, LE AGREGA UN PARRAFO EN EL QUE PONE EL HORARIO Y PRECIO DE LA PELICULA ACTUAL Y LO AGREGA AL PANEL.
+  // EL ${} SIRVE PARA INTERPOLAR VARIABLES :D
+  const info = document.createElement("p");
+  info.textContent = `${peliculaActual.horario} | $${peliculaActual.precio}`;
+  panel.appendChild(info);
+
+  // CREA UNA CONSTANTE LLAMADA CONTASIENTOS, EN LA QUE CREA UN DIV, Y LE AÑADE UNA CLASE CSS LLAMADA GRID-ASIENTOS.
+  const contAsientos = document.createElement("div");
+  contAsientos.classList.add("grid-asientos");
+  panel.appendChild(contAsientos);
+
+  // CREA UN BOTON POR CADA ASIENTO CON SU NUMERO Y ESTADO VISUAL
+  // LE SUMA 1 AL INDEX Y AÑADE LA CLASE CSS ASIENTO.
+  peliculaActual.asientos.forEach((estado, index) => {
+  // ESTADO = VALOR ACTUAL DEL ARRAY ("DISPONIBLE", "OCUPADO", ETC.) 
+  // INDEX = POSICIÓN EN EL ARRAY (0, 1, 2, 3...)
+    const asiento = document.createElement("button");
+    asiento.textContent = index + 1; // NUMEROS DEL 1 AL 16.
+    asiento.classList.add("asiento"); // CLASE BASE PARA CADA ASIENTO
+    // ES OBVIO. (AGREGA UNA CLASE CSS SEGUN EL ESTADO DEL ASIENTO...)
+    if (estado === "disponible") asiento.classList.add("asiento-disponible");
+    if (estado === "ocupado") asiento.classList.add("asiento-ocupado");
+    if (estado === "seleccionado") asiento.classList.add("asiento-seleccionado");
+
+    // AGREGA EVENTO CLICK QUE LLAMA A SELECCIONARASIENTO PASÁNDOLE EL ÍNDICE DEL ASIENTO
+    asiento.addEventListener("click", () => seleccionarAsiento(index));
+
+    contAsientos.appendChild(asiento); 
+  });
+  // CONSTANTE PARA MOSTRAR LOS ESTADOS DE LOS ASIENTOS DE FORMA VISUAL, EXPLICA LOS COLORES PUES. CREANDO UN DIV.
+const leyenda = document.createElement("div");
+leyenda.classList.add("leyenda-asientos");
+// LE AÑADE LA CLASE CSS LEYENDA-ASIENTOS
+// INSTERTA EL HTML EN LA CONSTANTE LEYENDA
+leyenda.innerHTML = `
+    <div class="estado">
+        <span class="cuadro seleccionado"></span> Seleccionado
+    </div>
+    <div class="estado">
+        <span class="cuadro disponible"></span> Disponible
+    </div>
+    <div class="estado">
+        <span class="cuadro ocupado"></span> Ocupado
+    </div>
+`;
+
+panel.appendChild(leyenda);
+
+
+}
+// CREA UN LET POR QUE EL VALOR VA A CAMBIAR.
+let asientoSeleccionado = null;
+// FUNCION PARA SELECCIONAR ASIENTO. SI NO HAY PELICULA LO REGRESA.
+function seleccionarAsiento(index) {
+  if (!peliculaActual) return;
+// CREA LA CONSTANTE ESTADOS EN LA QUE PONE LOS ASIENTOS.
+  const estado = peliculaActual.asientos[index];
+
+  // SI ESTA OCUPADO NO TE DEJA.
+  if (estado === "ocupado") {
+    alert("Ese asiento ya está ocupado");
+    return;
+  }
+
+  // DESELECCIONA EL ASIENTO ANTERIOR (SI EXISTE UNO SELECCIONADO)
+  if (asientoSeleccionado !== null && peliculaActual.asientos[asientoSeleccionado] === "seleccionado") {
+    peliculaActual.asientos[asientoSeleccionado] = "disponible";
+  }
+
+  // SELECCIONA EL NUEVO ASIENTO CLICKEADO
+  peliculaActual.asientos[index] = "seleccionado";
+  asientoSeleccionado = index;
+
+  // REDIBUJA EL PANEL PARA VER EL CAMBIO.
+  renderPanelDerecho();
+}
+
+const inputNombre = document.getElementById("nombreCliente");
+const inputAsiento = document.getElementById("asientoCliente");
+const botonGuardar = document.getElementById("botonGuardar");
+
+botonGuardar.addEventListener("click", guardarReserva);
+// FUNCION QUE PROCESA Y GUARDA LA RESERVA DEL CLIENTE
+function guardarReserva() {
+  if (!peliculaActual) { // SI NO HAY PELICULA ACTUAL SELECCIONADA PUES SELECCIONA UNA.
+    alert("Primero selecciona una película");
+    return;
+  }
+
+  if (asientoSeleccionado === null) { // LO MISMO PERO CON EL ASIENTO.
+    alert("Primero selecciona un asiento");
+    return;
+  }
+
+  if (inputNombre.value.trim() === "") { //VERIFICAR QUE EL CAMPO NOMBRE NO ESTE VACIO (TRIM ELIMINA ESPACIOS)
+    alert("Escribe el nombre del cliente");
+    return;
+  }
+  //  SI PASA TODAS LAS VALIDACIONES, MUESTRA RESUMEN DE LA RESERVA
+  alert("Nombre: " + inputNombre.value +
+      "\nAsiento: " + (asientoSeleccionado + 1)); // // +1 PORQUE LOS INDICES EMPIEZAN EN 0
+
+
+  // CAMBIA EL ESTADO DEL ASIENTO A OCUPADO
+  peliculaActual.asientos[asientoSeleccionado] = "ocupado";
+
+  // MOSTRAR ASIENTO EN EL INPUT
+  inputAsiento.value = asientoSeleccionado + 1;
+
+  // LIMPIA LO SELECCIONADO
+  asientoSeleccionado = null;
+
+  // REDIBUJAR PANEL
+  renderPanelDerecho();
+
+  
+  alert("Reserva guardada correctamente");
+}
+
+
+
+</script>
+
+
+</body>
+
+
+</html>
